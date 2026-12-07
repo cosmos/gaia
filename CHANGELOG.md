@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## v29.2.1
+
+*December 7, 2026*
+
+### STATE-BREAKING
+- Include the security fixes in CometBFT v0.38.27, Cosmos SDK v0.53.9, wasmd v0.60.11 and wasmvm v2.3.7. The binary-only v29.2.0 release was built with pre-release versions of the same fixes ([#4264](https://github.com/cosmos/gaia/pull/4264))
+
+### DEPENDENCIES
+- Bump [github.com/cometbft/cometbft](https://github.com/cometbft/cometbft) from 0.38.26 to 0.38.27 ([#4264](https://github.com/cosmos/gaia/pull/4264))
+- Bump [github.com/cosmos/cosmos-sdk](https://github.com/cosmos/cosmos-sdk) from 0.53.8 to 0.53.9 ([#4264](https://github.com/cosmos/gaia/pull/4264))
+- Bump [github.com/CosmWasm/wasmd](https://github.com/CosmWasm/wasmd) from 0.60.10 to 0.60.11 ([#4264](https://github.com/cosmos/gaia/pull/4264))
+- Bump [github.com/CosmWasm/wasmvm/v2](https://github.com/CosmWasm/wasmvm) from 2.3.6 to 2.3.7 ([#4264](https://github.com/cosmos/gaia/pull/4264))
+
 ## v29.2.0
 
 *November 25, 2026*

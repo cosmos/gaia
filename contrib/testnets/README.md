@@ -2,5 +2,6 @@
 
 Here contains the files required for automated deployment of either local or remote testnets.
 
-Doing so is best accomplished using the `make` targets. For more information, see the
-[networks documentation](../docs/hub-tutorials/deploy-testnet.md)
+To start a four-node local testnet, install Docker with Compose and run
+`make localnet-start` from the repository root. Run `make localnet-stop`
+from the same directory to stop it.

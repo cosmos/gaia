@@ -25,7 +25,6 @@ ignore:
   - "cmd"
   - "client"
   - "contrib"
-  - "docs"
   - "proto"
   - "tests/e2e"
   - "app/app_helpers.go"

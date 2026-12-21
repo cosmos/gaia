@@ -106,7 +106,7 @@ When proposing an architecture decision for Gaia, please start by opening an [is
 
 If your architecture decision is a simple change, you may contribute directly without writing an ADR. However, if you are proposing a significant change, please include a corresponding ADR.
 
-To create an ADR, follow the [template](https://github.com/cosmos/gaia/blob/main/docs/docs/architecture/templates/adr-template.md) and [doc](https://github.com/cosmos/gaia/blob/main/docs/docs/architecture/README.md). If you would like to see examples of how these are written, please refer to the current [ADRs](https://github.com/cosmos/gaia/tree/main/docs/docs/architecture).
+To create an ADR, follow the [template](https://github.com/cosmos/docs/blob/main/hub/next/architecture/templates/adr-template.mdx) and [ADR guide](https://docs.cosmos.network/hub/latest/architecture/README). If you would like to see examples of how these are written, please refer to the current [ADRs](https://github.com/cosmos/docs/tree/main/hub/next/architecture/adr).
 
 ## Development Procedure
 
@@ -231,7 +231,8 @@ items. In addition, use the following review explanations:
 
 ### Updating Documentation
 
-If you open a PR in Gaia, it is mandatory to update the relevant documentation in `/docs`.
+If a Gaia PR affects the Cosmos Hub documentation, submit the corresponding updates to
+[`hub/next/` in `cosmos/docs`](https://github.com/cosmos/docs/tree/main/hub/next).
 
 ### Changelog
 

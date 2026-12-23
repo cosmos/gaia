@@ -70,6 +70,9 @@ func validateGlobalLiquidStakingCap(i interface{}) error {
 		return fmt.Errorf("invalid parameter type: %T", i)
 	}
 
+	if v.IsNil() {
+		return fmt.Errorf("global liquid staking cap cannot be nil")
+	}
 	if v.IsNegative() {
 		return fmt.Errorf("global liquid staking cap cannot be negative: %s", v)
 	}
@@ -86,6 +89,9 @@ func validateValidatorLiquidStakingCap(i interface{}) error {
 		return fmt.Errorf("invalid parameter type: %T", i)
 	}
 
+	if v.IsNil() {
+		return fmt.Errorf("validator liquid staking cap cannot be nil")
+	}
 	if v.IsNegative() {
 		return fmt.Errorf("validator liquid staking cap cannot be negative: %s", v)
 	}

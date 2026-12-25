@@ -2,6 +2,9 @@
 
 ## UNRELEASED
 
+### STATE-BREAKING
+- Apply outgoing rate limits and IBC callbacks to transfers that the packet-forward middleware sends on to another chain. They skipped both ([#XXXX](https://github.com/cosmos/gaia/pull/XXXX))
+
 ### FEATURES
 
 ### BUG-FIXES

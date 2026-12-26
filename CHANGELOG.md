@@ -5,7 +5,7 @@
 ### FEATURES
 
 ### BUG-FIXES
-- Refuse to build with another minor version of Go than the required one, as error texts that become part of the state can differ ([#PRNUM](https://github.com/cosmos/gaia/pull/PRNUM))
+- Refuse to build with another minor version of Go than the required one, as error texts that become part of the state can differ ([#4286](https://github.com/cosmos/gaia/pull/4286))
 
 ### DEPENDENCIES
 - Bump [brace-expansion](https://github.com/juliangruber/brace-expansion) from 1.1.11 to 1.1.22 ([#4235](https://github.com/cosmos/gaia/pull/4235))

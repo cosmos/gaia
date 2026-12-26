@@ -108,9 +108,12 @@ include contrib/devtools/Makefile
 ###                              Build                                      ###
 ###############################################################################
 
+# Error texts of the standard library can become part of the state, for example in
+# acknowledgements. They can change with a minor release of Go, so all validators
+# must build with the same one.
 check_version:
-ifneq ($(shell [ "$(GO_SYSTEM_VERSION)" \< "$(REQUIRE_GO_VERSION)" ] && echo true),)
-	@echo "ERROR: Minimum Go version $(REQUIRE_GO_VERSION) is required for $(VERSION) of Gaia."
+ifneq ($(GO_SYSTEM_VERSION),$(REQUIRE_GO_VERSION))
+	@echo "ERROR: Go version $(REQUIRE_GO_VERSION) is required for $(VERSION) of Gaia, but this is $(GO_SYSTEM_VERSION). Try again with GOTOOLCHAIN=go$(GO_VERSION)."
 	exit 1
 endif
 

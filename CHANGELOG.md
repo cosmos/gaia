@@ -5,6 +5,7 @@
 ### FEATURES
 
 ### BUG-FIXES
+- Register the migrations of `x/bank`, without which an upgrade that raises its version would fail ([#4288](https://github.com/cosmos/gaia/pull/4288))
 
 ### DEPENDENCIES
 - Bump [brace-expansion](https://github.com/juliangruber/brace-expansion) from 1.1.11 to 1.1.22 ([#4235](https://github.com/cosmos/gaia/pull/4235))

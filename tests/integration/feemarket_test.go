@@ -12,7 +12,9 @@ import (
 
 	simtestutil "github.com/cosmos/cosmos-sdk/testutil/sims"
 	sdk "github.com/cosmos/cosmos-sdk/types"
+	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
 	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
+	govtypes "github.com/cosmos/cosmos-sdk/x/gov/types"
 
 	"github.com/cosmos/gaia/v29/ante"
 	gaiaApp "github.com/cosmos/gaia/v29/app"
@@ -95,4 +97,49 @@ func (suite *FeeMarketTestSuite) TestBaseFeeAdjustment() {
 	baseFee, err = suite.app.FeeMarketKeeper.GetBaseGasPrice(ctx)
 	suite.Require().NoError(err)
 	suite.Require().Equal(feemarkettypes.DefaultMinBaseGasPrice, baseFee)
+}
+
+// Without the check in x/feemarket, the chain halts after these messages, as EndBlock divides by zero.
+func (suite *FeeMarketTestSuite) TestRefusesParamsThatHaltTheChain() {
+	before, err := suite.app.FeeMarketKeeper.GetParams(suite.chain.GetContext())
+	suite.Require().NoError(err)
+	suite.Require().True(before.Enabled)
+
+	noWindow, noUtilization, valid := before, before, before
+	noWindow.Window = 0
+	noUtilization.MaxBlockUtilization = 0
+	valid.Window = before.Window + 1
+
+	for _, tc := range []struct {
+		name   string
+		params feemarkettypes.Params
+		err    string
+	}{
+		{"zero window", noWindow, "window cannot be zero"},
+		{"zero max block utilization", noUtilization, "max block utilization cannot be zero"},
+		{"valid", valid, ""},
+	} {
+		suite.Run(tc.name, func() {
+			// as for a passed proposal
+			msg := &feemarkettypes.MsgParams{
+				Authority: authtypes.NewModuleAddress(govtypes.ModuleName).String(),
+				Params:    tc.params,
+			}
+			ctx := suite.chain.GetContext()
+			_, err := suite.app.MsgServiceRouter().Handler(msg)(ctx, msg)
+
+			expected := before
+			if tc.err == "" {
+				suite.Require().NoError(err)
+				expected = tc.params
+			} else {
+				suite.Require().ErrorContains(err, tc.err)
+			}
+
+			suite.Require().NotPanics(func() { suite.coordinator.CommitNBlocks(suite.chain, 2) })
+			after, err := suite.app.FeeMarketKeeper.GetParams(suite.chain.GetContext())
+			suite.Require().NoError(err)
+			suite.Require().Equal(expected, after)
+		})
+	}
 }

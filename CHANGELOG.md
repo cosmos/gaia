@@ -6,6 +6,9 @@
 
 ### BUG-FIXES
 
+### STATE-BREAKING
+- Refuse proposals that enable the fee market with a window or a maximum block utilization of zero, which would halt the chain ([#4287](https://github.com/cosmos/gaia/pull/4287))
+
 ### DEPENDENCIES
 - Bump [brace-expansion](https://github.com/juliangruber/brace-expansion) from 1.1.11 to 1.1.22 ([#4235](https://github.com/cosmos/gaia/pull/4235))
 

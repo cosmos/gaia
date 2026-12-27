@@ -6,6 +6,8 @@
 package bank
 
 import (
+	"fmt"
+
 	"github.com/cosmos/cosmos-sdk/codec"
 	"github.com/cosmos/cosmos-sdk/types/module"
 	"github.com/cosmos/cosmos-sdk/x/bank"
@@ -53,4 +55,19 @@ func (am AppModule) RegisterServices(cfg module.Configurator) {
 
 	// Register our wrapped MsgServer
 	banktypes.RegisterMsgServer(cfg.MsgServer(), wrappedMsgServer)
+
+	// Handle migrations (same as SDK bank module). TestRegistersMigrations fails
+	// if a new version of the SDK adds one that is missing here.
+	m := bankkeeper.NewMigrator(am.keeper.(bankkeeper.BaseKeeper), am.legacySubspace)
+	if err := cfg.RegisterMigration(banktypes.ModuleName, 1, m.Migrate1to2); err != nil {
+		panic(fmt.Sprintf("failed to migrate x/bank from version 1 to 2: %v", err))
+	}
+
+	if err := cfg.RegisterMigration(banktypes.ModuleName, 2, m.Migrate2to3); err != nil {
+		panic(fmt.Sprintf("failed to migrate x/bank from version 2 to 3: %v", err))
+	}
+
+	if err := cfg.RegisterMigration(banktypes.ModuleName, 3, m.Migrate3to4); err != nil {
+		panic(fmt.Sprintf("failed to migrate x/bank from version 3 to 4: %v", err))
+	}
 }
